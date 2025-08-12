@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Powerful Purchase Form - AYA KIDS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  /* --- Reset and basics --- */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff6f61, #ff9a8b);
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  /* --- Background moving shapes --- */
+  body::before, body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.6;
+    animation: float 12s ease-in-out infinite;
+    z-index: 0;
+  }
+  body::before {
+    width: 350px; height: 350px;
+    background: #42d8e9;
+    top: 10%;
+    left: -100px;
+  }
+  body::after {
+    width: 250px; height: 250px;
+    background: #42d8e9;
+    bottom: 5%;
+    right: -80px;
+    animation-delay: 6s;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-20px) translateX(20px); }
+  }
+
+  /* --- Container --- */
+  .container {
+    position: relative;
+    background: #fff;
+    max-width: 480px;
+    width: 100%;
+    padding: 40px 50px 50px;
+    border-radius: 24px;
+    box-shadow:
+      0 8px 32px rgba(255, 111, 97, 0.15),
+      0 4px 16px rgba(255, 59, 46, 0.2);
+    z-index: 1;
+  }
+
+  /* --- Heading --- */
+  h1 {
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: #ff3b2e;
+    margin-bottom: 30px;
+    text-align: center;
+    letter-spacing: 1.5px;
+  }
+
+  /* --- Progress bar --- */
+  .progress-bar {
+    height: 8px;
+    width: 100%;
+    background: #ffdad6;
+    border-radius: 6px;
+    margin-bottom: 35px;
+    overflow: hidden;
+  }
+  .progress-bar-inner {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6f61, #ff3b2e);
+    border-radius: 6px;
+    transition: width 0.4s ease;
+  }
+
+  /* --- Form styles --- */
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    color: #ff4a3a;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    padding: 14px 18px 14px 48px;
+    margin-bottom: 28px;
+    font-size: 1rem;
+    border-radius: 14px;
+    border: 2px solid #ffb6af;
+    background: #fff;
+    color: #222;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline: none;
+    position: relative;
+  }
+  
+  /* ====== Focus Animation ====== */
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="tel"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: #ff3b2e;
+    box-shadow:
+      0 0 10px rgba(255, 59, 46, 0.8),
+      0 0 20px rgba(255, 59, 46, 0.6),
+      0 0 30px rgba(255, 59, 46, 0.4);
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0% {
+      box-shadow:
+        0 0 10px rgba(255, 59, 46, 0.8),
+        0 0 20px rgba(255, 59, 46, 0.6),
+        0 0 30px rgba(255, 59, 46, 0.4);
+    }
+    50% {
+      box-shadow:
+        0 0 15px rgba(255, 59, 46, 1),
+        0 0 25px rgba(255, 59, 46, 0.8),
+        0 0 35px rgba(255, 59, 46, 0.6);
+    }
+    100% {
+      box-shadow:
+        0 0 10px rgba(255, 59, 46, 0.8),
+        0 0 20px rgba(255, 59, 46, 0.6),
+        0 0 30px rgba(255, 59, 46, 0.4);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  /* --- Icons inside inputs --- */
+  .input-wrapper {
+    position: relative;
+    width: 100%;
+  }
+  .input-wrapper svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    fill: #ff6f61;
+    width: 22px;
+    height: 22px;
+    pointer-events: none;
+  }
+
+  /* --- Submit button --- */
+  button[type="submit"] {
+    background: linear-gradient(90deg, #ff6f61, #ff3b2e);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 18px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255, 59, 46, 0.5);
+    transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.15s ease;
+  }
+  button[type="submit"]:hover {
+    background: linear-gradient(90deg, #4fceee, #ff6f61);
+    box-shadow: 0 10px 30px rgba(255, 59, 46, 0.7);
+    transform: scale(1.05);
+  }
+  button[type="submit"]:active {
+    transform: scale(0.95);
+  }
+
+  /* --- Error messages --- */
+  .error-message {
+    color: #f13838;
+    font-size: 0.9rem;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    display: none;
+  }
+
+  /* --- Success message --- */
+  .success-message {
+    display: none;
+    background-color: #e6f8ea;
+    border: 2px solid #4caf50;
+    color: #2e7d32;
+    padding: 20px;
+    border-radius: 16px;
+    font-size: 1.15rem;
+    text-align: center;
+    margin-top: 30px;
+  }
+
+  /* --- Responsive --- */
+  @media (max-width: 540px) {
+    .container {
+      padding: 30px 25px 40px;
+      border-radius: 18px;
+    }
+    h1 {
+      font-size: 2rem;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      padding-left: 44px;
+      font-size: 0.95rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="container" role="main" aria-label="Purchase Information Form">
+    <h1>Complete Your Purchase Details</h1>
+
+    <div class="progress-bar" aria-hidden="true">
+      <div class="progress-bar-inner" id="progressBar"></div>
+    </div>
+
+    <form id="purchaseForm" novalidate>
+      <div class="input-wrapper">
+        <label for="fullName">Full Name</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4S14.21 4 12 4 8 5.79 8 8s1.79 4 4 4zM12 14c-3.33 0-6 1.67-6 4v2h12v-2c0-2.33-2.67-4-6-4z"/></svg>
+        <input type="text" id="fullName" name="fullName" autocomplete="name" required aria-required="true" aria-describedby="fullNameError" />
+        <div class="error-message" id="fullNameError">Please enter your full name.</div>
+      </div>
+
+      <div class="input-wrapper">
+        <label for="email">Email Address</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zM4 8l8 5 8-5v2l-8 5-8-5V8z"/></svg>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="emailError" />
+        <div class="error-message" id="emailError">Please enter a valid email address.</div>
+      </div>
+
+      <div class="input-wrapper">
+        <label for="phone">Phone Number</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.09 15.09 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21 11.4 11.4 0 003.58 1.14 1 1 0 011 1v3.16a1 1 0 01-1 1A16 16 0 013 6a1 1 0 011-1h3.16a1 1 0 011 1 11.4 11.4 0 001.14 3.58 1 1 0 01-.21 1.11z"/></svg>
+        <input type="tel" id="phone" name="phone" pattern="^\\d{9,15}$" autocomplete="tel" required aria-required="true" aria-describedby="phoneError" />
+        <div class="error-message" id="phoneError">Please enter a valid phone number (9 to 15 digits).</div>
+      </div>
+
+      <div class="input-wrapper">
+        <label for="state">State</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+        <select id="state" name="state" required aria-required="true" aria-describedby="stateError" >
+          <option value="" disabled selected>Select Your State</option>
+          <option value="adrar">Adrar</option>
+          <option value="chlef">Chlef</option>
+          <option value="laghouat">Laghouat</option>
+          <option value="oum_el_bouaghi">Oum El Bouaghi</option>
+          <option value="batna">Batna</option>
+          <option value="bejaia">Bejaia</option>
+          <option value="biskra">Biskra</option>
+          <option value="bechar">Bechar</option>
+          <option value="blida">Blida</option>
+          <option value="bouira">Bouira</option>
+          <option value="tamanrasset">Tamanrasset</option>
+          <option value="tebessa">Tebessa</option>
+          <option value="tlemcen">Tlemcen</option>
+          <option value="tiaret">Tiaret</option>
+          <option value="tizi_ouzou">Tizi Ouzou</option>
+          <option value="algiers">Algiers</option>
+          <option value="djelfa">Djelfa</option>
+          <option value="jijel">Jijel</option>
+          <option value="setif">Setif</option>
+          <option value="saida">Saida</option>
+          <option value="skikda">Skikda</option>
+          <option value="sidi_bel_abbes">Sidi Bel Abbes</option>
+          <option value="annaba">Annaba</option>
+          <option value="guelma">Guelma</option>
+          <option value="constantine">Constantine</option>
+          <option value="medea">Medea</option>
+          <option value="mostaganem">Mostaganem</option>
+          <option value="msila">Msila</option>
+          <option value="mascara">Mascara</option>
+          <option value="ouargla">Ouargla</option>
+          <option value="oran">Oran</option>
+          <option value="el_bayadh">El Bayadh</option>
+          <option value="illizi">Illizi</option>
+          <option value="bordj_bou_arreridj">Bordj Bou Arreridj</option>
+          <option value="boumerdes">Boumerdes</option>
+          <option value="el_tarf">El Tarf</option>
+          <option value="tindouf">Tindouf</option>
+          <option value="tissemsilt">Tissemsilt</option>
+          <option value="el_oued">El Oued</option>
+          <option value="khenchela">Khenchela</option>
+          <option value="souk_ahia">Souk Ahras</option>
+          <option value="tipaza">Tipaza</option>
+          <option value="mila">Mila</option>
+          <option value="ain_defla">Ain Defla</option>
+          <option value="naama">Naama</option>
+          <option value="ain_temouchent">Ain Temouchent</option>
+          <option value="ghardaia">Ghardaia</option>
+          <option value="relizane">Relizane</option>
+          <option value="el_menea">El Meniaa</option>
+        </select>
+        <div class="error-message" id="stateError">Please select your state.</div>
+      </div>
+
+      <div class="input-wrapper">
+        <label for="address">Detailed Address</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM7 9a5 5 0 0110 0c0 3.04-3.3 7.52-5 9.88C10.3 16.52 7 12.04 7 9z"/></svg>
+        <textarea id="address" name="address" required aria-required="true" aria-describedby="addressError"></textarea>
+        <div class="error-message" id="addressError">Please enter your detailed address.</div>
+      </div>
+
+      <div class="input-wrapper">
+        <label for="paymentMethod">Payment Method</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7H3c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2v-6c0-1.1-.9-2-2-2zm0 8H3v-6h18v6zm-9-4h6v2h-6z"/></svg>
+        <select id="paymentMethod" name="paymentMethod" required aria-required="true" aria-describedby="paymentError" >
+          <option value="" disabled selected>Select Payment Method</option>
+          <option value="cash">Cash on Delivery</option>
+          <option value="card">Credit / Debit Card</option>
+          <option value="paypal">PayPal</option>
+          <option value="bank">Bank Transfer</option>
+        </select>
+        <div class="error-message" id="paymentError">Please select a payment method.</div>
+      </div>
+
+      <button type="submit" aria-label="Submit your purchase order">Submit Order</button>
+    </form>
+
+    <div class="success-message" id="successMessage" role="alert" aria-live="polite" tabindex="0">
+      Your order has been successfully submitted! Thank you for choosing AYA KIDS 💖
+      <button id="resetForm" style="margin-top: 20px; background: #ff6f61; color: white; border: none; padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 59, 46, 0.5);">Make Another Order</button>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('purchaseForm');
+    const successMessage = document.getElementById('successMessage');
+    const progressBar = document.getElementById('progressBar');
+    const resetBtn = document.getElementById('resetForm');
+
+    // Validate inputs and show/hide errors
+    function validateField(field, errorId) {
+      const error = document.getElementById(errorId);
+      if (!field.checkValidity()) {
+        error.style.display = 'block';
+        return false;
+      } else {
+        error.style.display = 'none';
+        return true;
+      }
+    }
+
+    // Calculate progress as % based on required fields filled
+    function calculateProgress() {
+      const fields = [
+        form.fullName,
+        form.email,
+        form.phone,
+        form.state,
+        form.address,
+        form.paymentMethod
+      ];
+      const total = fields.length;
+      let filled = 0;
+      fields.forEach(f => {
+        if(f.value.trim() !== '' && f.checkValidity()) filled++;
+      });
+      return (filled / total) * 100;
+    }
+
+    // Update progress bar width
+    function updateProgressBar() {
+      const progress = calculateProgress();
+      progressBar.style.width = progress + '%';
+    }
+
+    // Add event listeners to inputs for live validation and progress update
+    ['fullName', 'email', 'phone', 'state', 'address', 'paymentMethod'].forEach(id => {
+      const input = form[id];
+      input.addEventListener('input', () => {
+        validateField(input, id + 'Error');
+        updateProgressBar();
+      });
+      input.addEventListener('blur', () => {
+        validateField(input, id + 'Error');
+        updateProgressBar();
+      });
+    });
+
+    // Form submission
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Validate all fields
+      const isValid = ['fullName', 'email', 'phone', 'state', 'address', 'paymentMethod'].every(id => {
+        return validateField(form[id], id + 'Error');
+      });
+
+      if (!isValid) {
+        return;
+      }
+
+      // Simulate form sending (replace this with real backend call)
+      form.style.display = 'none';
+      successMessage.style.display = 'block';
+      successMessage.focus();
+
+      // Here you can add code to send data to a server or email via AJAX/fetch
+    });
+
+    // Reset form to make another order
+    resetBtn.addEventListener('click', () => {
+      form.reset();
+      form.style.display = 'flex';
+      successMessage.style.display = 'none';
+      updateProgressBar();
+      form.fullName.focus();
+    });
+
+    // Initialize progress bar
+    updateProgressBar();
+  </script>
+
+  <!-- Firebase App (the core Firebase SDK) -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+
+<!-- Firebase Analytics -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+
+<!-- Firebase Firestore -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+  // Your Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyBYRA-zKK4WdcXGYMuBrbVGYBhr92RHj18",
+    authDomain: "ayakidsshop-bf219.firebaseapp.com",
+    projectId: "ayakidsshop-bf219",
+    storageBucket: "ayakidsshop-bf219.appspot.com",
+    messagingSenderId: "172821574597",
+    appId: "1:172821574597:web:d808e127399227331b91ac",
+    measurementId: "G-VS2NXM5RR3"
+  };
+
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  firebase.analytics();
+
+  // Initialize Firestore
+  const db = firebase.firestore();
+</script>
+
+</body>
+</html>
+
+
+
+

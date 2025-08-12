@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>صفحة تعبئة بيانات الشراء - AYA KIDS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    background: #fff8f0;
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    background: #fff;
+    max-width: 480px;
+    width: 100%;
+    border-radius: 18px;
+    padding: 30px 35px;
+    box-shadow: 0 15px 30px rgba(255, 111, 97, 0.25);
+    transition: box-shadow 0.3s ease;
+  }
+  .container:hover {
+    box-shadow: 0 20px 40px rgba(255, 111, 97, 0.45);
+  }
+
+  h1 {
+    color: #ff6f61;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-size: 2.25rem;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ff6f61;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 22px;
+    border: 2px solid #ffb0a9;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="tel"]:focus,
+  select:focus,
+  textarea:focus {
+    border-color: #ff6f61;
+    outline: none;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .btn-submit {
+    background: linear-gradient(90deg, #ff6f61, #ff3b2e);
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 59, 46, 0.4);
+    transition: background 0.4s ease, box-shadow 0.4s ease;
+  }
+  .btn-submit:hover {
+    background: linear-gradient(90deg, #ff3b2e, #ff6f61);
+    box-shadow: 0 8px 22px rgba(255, 59, 46, 0.6);
+  }
+
+  .success-message {
+    display: none;
+    background-color: #e6f8ea;
+    border: 2px solid #4caf50;
+    color: #2e7d32;
+    padding: 18px 20px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    margin-top: 25px;
+    text-align: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 520px) {
+    .container {
+      padding: 25px 20px;
+    }
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="نموذج تعبئة بيانات الشراء">
+    <h1>أكمل بيانات الشراء</h1>
+    <form id="purchaseForm" novalidate>
+      <label for="fullName">الاسم الكامل</label>
+      <input type="text" id="fullName" name="fullName" placeholder="مثلاً: عبدو عبد الرب" required aria-required="true" />
+
+      <label for="email">البريد الإلكتروني</label>
+      <input type="email" id="email" name="email" placeholder="مثلاً: example@mail.com" required aria-required="true" />
+
+      <label for="phone">رقم الهاتف</label>
+      <input type="tel" id="phone" name="phone" placeholder="مثلاً: 0555123456" pattern="^\d{9,15}$" required aria-required="true" />
+
+      <label for="country">الدولة</label>
+      <select id="country" name="country" required aria-required="true">
+        <option value="" disabled selected>اختر الدولة</option>
+        <option value="algeria">الجزائر</option>
+        <option value="morocco">المغرب</option>
+        <option value="tunisia">تونس</option>
+        <option value="egypt">مصر</option>
+        <option value="saudi">السعودية</option>
+        <option value="other">أخرى</option>
+      </select>
+
+      <label for="city">المدينة</label>
+      <input type="text" id="city" name="city" placeholder="مثلاً: الجزائر" required aria-required="true" />
+
+      <label for="address">العنوان التفصيلي</label>
+      <textarea id="address" name="address" placeholder="شارع، رقم المنزل، غيره" required aria-required="true"></textarea>
+
+      <label for="paymentMethod">طريقة الدفع</label>
+      <select id="paymentMethod" name="paymentMethod" required aria-required="true">
+        <option value="" disabled selected>اختر طريقة الدفع</option>
+        <option value="cash">نقدًا عند التسليم</option>
+        <option value="card">بطاقة الائتمان / الخصم</option>
+        <option value="paypal">بايبال</option>
+        <option value="bank">تحويل بنكي</option>
+      </select>
+
+      <button type="submit" class="btn-submit">إرسال الطلب</button>
+    </form>
+
+    <div class="success-message" id="successMessage" role="alert" aria-live="polite">
+      تم إرسال طلبك بنجاح! شكرًا لاختيارك AYA KIDS 💖
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('purchaseForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      // محاكاة إرسال البيانات (يمكنك استبدالها بعملية حقيقية)
+      successMessage.style.display = 'block';
+      form.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
